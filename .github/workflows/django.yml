@@ -1,48 +1,47 @@
 name: Revision Django
 
-# Ejecuta la revision cuando se sube codigo a main
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
-  # Tambien ejecuta la revision en pull requests hacia main
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   revisar-proyecto:
     runs-on: ubuntu-latest
 
     steps:
-      # Descarga el codigo del repositorio
+      # Descargar el código
       - name: Descargar codigo
         uses: actions/checkout@v4
 
-      # Configura Python en el servidor de GitHub Actions
+      # Configurar Python
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      # Instala las dependencias desde requirements.txt
+      # Instalar dependencias
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r config/requirements.txt
 
-      # Revisa errores de configuracion de Django
+      # Revisar configuración de Django
       - name: Revisar configuracion Django
+        working-directory: config
         run: |
           python manage.py check
 
-      # Ejecuta migraciones en una base de datos temporal
+      # Ejecutar migraciones
       - name: Ejecutar migraciones
+        working-directory: config
         run: |
           python manage.py migrate --noinput
 
-      # Ejecuta pruebas si existen en el proyecto
+      # Ejecutar pruebas
       - name: Ejecutar pruebas Django
+        working-directory: config
         run: |
           python manage.py test
-
-          

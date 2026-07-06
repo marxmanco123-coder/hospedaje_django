@@ -1,3 +1,4 @@
+Aceptar ambos
 # Nombre del Sistema
 
 ## Integrantes

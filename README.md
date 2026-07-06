@@ -1,139 +1,43 @@
-# 🏨 Sistema de Reservas de Habitaciones para Hospedaje
+ HEAD
+# Nombre del Sistema
 
-## 📖 Descripción
+## Integrantes
+- Marx Angel
+- Aurelio Roberto
+- Yordi Morales     
 
-Este proyecto es un sistema web desarrollado con **Django** que permite gestionar las reservas de habitaciones de un hospedaje.
+## Descripción
+Sistema web desarrollado en Django para gestionar procesos relacionados con el tema asignado.
 
-El sistema permite:
+## Funcionalidades previstas
+- Login de usuarios
+- Gestión del módulo principal
+- Operación principal del sistema
+- Buscador
+- Reporte básico
+- Estados del proceso
 
-- Registro de usuarios
-- Inicio de sesión
-- Gestión de habitaciones
-- Registro de clientes
-- Reservas de habitaciones
-- Administración de pedidos
-- Panel administrativo
-- Gestión de la base de datos SQLite
+## Instalación del proyecto
 
----
-
-## 🛠 Tecnologías utilizadas
-
-- Python 3
-- Django
-- HTML5
-- CSS3
-- Bootstrap 5
-- SQLite
-- Git
-- GitHub
-
----
-
-## 👨‍💻 Integrantes
-
-| N° | Integrante |
-|----|------------|
-| 1 | Angel Manco |
-| 2 | Nombre del integrante |
-| 3 | Nombre del integrante |
-| 4 | Nombre del integrante |
-
----
-
-## 👨‍🏫 Docente
-
-Nombre del docente
-
----
-
-## 🎓 Curso
-
-Desarrollo de Aplicaciones Web
-
----
-
-## 📅 Año
-
-2026
-
----
-
-## 📂 Estructura del proyecto
-
-```
-hospedaje_django
-│
-├── config
-├── pedidos
-├── static
-├── templates
-├── db.sqlite3
-├── manage.py
-└── requirements.txt
-```
-
----
-
-## 🚀 Cómo ejecutar el proyecto
-
-### Clonar el repositorio
-
+1. Clonar el repositorio:
 ```bash
-git clone https://github.com/marxmanco123-codificador/hospedaje_django.git
-```
-
-### Entrar al proyecto
-
-```bash
-cd hospedaje_django/config
-```
-
-### Crear entorno virtual
-
-```bash
+git clone URL_DEL_REPOSITORIO
+2.	Ingresar a la carpeta del proyecto:
+cd nombre-proyecto
+3.	Crear entorno virtual:
 python -m venv entorno
-```
-
-### Activar entorno
-
-Windows
-
-```bash
+4.	Activar entorno virtual:
 entorno\Scripts\activate
-```
-
-### Instalar dependencias
-
-```bash
+5.	Instalar dependencias:
 pip install -r requirements.txt
-```
-
-### Ejecutar migraciones
-
-```bash
+6.	Ejecutar migraciones:
 python manage.py migrate
-```
-
-### Ejecutar el servidor
-
-```bash
+7.	Iniciar servidor:
 python manage.py runserver
-```
-
----
-
-## 📸 Capturas del sistema
-
-Aquí puedes agregar imágenes del sistema.
-
-- Inicio de sesión
-- Página principal
-- Registro de reservas
-- Panel de administración
-
----
-
-## 📄 Licencia
-
-Proyecto desarrollado con fines académicos.
+Herramientas utilizadas
+•	Python
+•	Django
+•	SQLite
+•	Git
+•	GitHub
+•	Visual Studio Code

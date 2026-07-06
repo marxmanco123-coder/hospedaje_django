@@ -11,6 +11,10 @@ jobs:
   revisar-proyecto:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: config
+
     steps:
       # Descargar el código
       - name: Descargar codigo

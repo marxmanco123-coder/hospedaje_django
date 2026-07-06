@@ -1,4 +1,8 @@
+<HEAD
 Aceptar ambos
+
+ HEAD
+
 # Nombre del Sistema
 
 ## Integrantes

@@ -23,14 +23,14 @@ class HabitacionTest(TestCase):
 
     def test_crear_habitacion(self):
         habitacion = Habitacion.objects.create(
-            numero="101",
+            numero="301",
             tipo=self.tipo,
             precio=120.00,
             disponible=True,
             descripcion="Vista al jardín"
         )
 
-        self.assertEqual(habitacion.numero, "101")
+        self.assertEqual(habitacion.numero, "301")
         self.assertTrue(habitacion.disponible)
 
 
@@ -44,7 +44,7 @@ class ReservaTest(TestCase):
         )
 
         self.habitacion = Habitacion.objects.create(
-            numero="201",
+            numero="302",
             tipo=self.tipo,
             precio=180.00,
             disponible=True,
@@ -71,5 +71,5 @@ class ReservaTest(TestCase):
         )
 
         self.assertEqual(reserva.cliente.nombres, "Angel")
-        self.assertEqual(reserva.habitacion.numero, "201")
+        self.assertEqual(reserva.habitacion.numero, "302")
         self.assertEqual(reserva.estado, "Pendiente")

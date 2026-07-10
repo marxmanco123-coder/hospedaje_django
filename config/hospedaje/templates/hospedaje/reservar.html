@@ -1,0 +1,91 @@
+{% extends 'hospedaje/base.html' %}
+
+{% block content %}
+
+<h2>Reservar Habitación</h2>
+
+<h4>Habitación {{ habitacion.numero }}</h4>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Nombres</label>
+        <input
+            type="text"
+            name="nombres"
+            value="{{ form_data.nombres }}"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Apellidos</label>
+        <input
+            type="text"
+            name="apellidos"
+            value="{{ form_data.apellidos }}"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">DNI</label>
+        <input
+            type="text"
+            name="dni"
+            value="{{ form_data.dni }}"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input
+            type="text"
+            name="telefono"
+            value="{{ form_data.telefono }}"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input
+            type="email"
+            name="correo"
+            value="{{ form_data.correo }}"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha ingreso</label>
+            <input
+                type="date"
+                name="fecha_ingreso"
+                value="{{ form_data.fecha_ingreso }}"
+                class="form-control"
+                required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha salida</label>
+            <input
+                type="date"
+                name="fecha_salida"
+                value="{{ form_data.fecha_salida }}"
+                class="form-control"
+                required>
+        </div>
+    </div>
+
+    <button class="btn btn-success">
+        Confirmar Reserva
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'hospedaje/base.html' %}
+
+{% block content %}
+
+<h2>Mis Reservas</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+
+<th>Cliente</th>
+
+<th>Habitación</th>
+
+<th>Ingreso</th>
+
+<th>Salida</th>
+
+<th>Estado</th>
+
+</tr>
+
+{% for r in reservas %}
+
+<tr>
+
+<td>{{ r.id }}</td>
+
+<td>{{ r.cliente }}</td>
+
+<td>{{ r.habitacion }}</td>
+
+<td>{{ r.fecha_ingreso }}</td>
+
+<td>{{ r.fecha_salida }}</td>
+
+<td>{{ r.estado }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

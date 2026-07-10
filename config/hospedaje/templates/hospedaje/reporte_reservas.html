@@ -1,0 +1,37 @@
+{% extends 'hospedaje/base.html' %}
+
+{% block content %}
+
+<h2>Reporte de Reservas</h2>
+
+<h4>Total de reservas: {{ total }}</h4>
+
+<table class="table table-striped">
+
+<tr>
+
+<th>Cliente</th>
+
+<th>Habitación</th>
+
+<th>Total</th>
+
+</tr>
+
+{% for r in reservas %}
+
+<tr>
+
+<td>{{ r.cliente }}</td>
+
+<td>{{ r.habitacion }}</td>
+
+<td>S/. {{ r.total }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'hospedaje/base.html' %}
+
+{% block content %}
+
+<h2>Habitaciones Disponibles</h2>
+
+<form method="get">
+
+<input
+type="text"
+name="buscar"
+class="form-control"
+placeholder="Buscar tipo de habitación">
+
+<br>
+
+<button class="btn btn-primary">
+Buscar
+</button>
+
+</form>
+
+<hr>
+
+{% for h in habitaciones %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h4>Habitación {{ h.numero }}</h4>
+
+<p>Tipo: {{ h.tipo }}</p>
+
+<p>Precio: S/. {{ h.precio }}</p>
+
+<p>{{ h.descripcion }}</p>
+
+{% if h.disponible %}
+
+<a href="{% url 'reservar_habitacion' h.id %}"
+class="btn btn-success">
+
+Reservar
+
+</a>
+
+{% else %}
+
+<span class="badge bg-danger">
+No disponible
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

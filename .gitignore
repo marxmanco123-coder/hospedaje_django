@@ -1,0 +1,25 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+entorno/
+.venv/
+
+# Django local database
+db.sqlite3
+config/db.sqlite3
+
+# Environment variables
+.env
+
+# Editor files
+.vscode/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -2,18 +2,46 @@
 
 {% block content %}
 
-<div class="text-center">
+<div class="home-hero py-5">
+    <div class="card shadow-lg rounded-4 bg-white bg-opacity-95 border-0">
+        <div class="card-body py-5 px-4 px-md-5">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-warning text-dark mb-3">Nuevo</span>
+                    <h1 class="display-5 fw-bold mb-3">Reserva tu estadía ideal</h1>
+                    <p class="lead text-muted mb-4">Busca habitaciones, haz reservas y administra tu estancia desde un sistema rápido y seguro.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <a href="{% url 'lista_habitaciones' %}" class="btn btn-primary btn-lg">Ver habitaciones</a>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'mis_reservas' %}" class="btn btn-outline-secondary btn-lg">Mis reservas</a>
+                        {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg">Iniciar sesión</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="home-icon rounded-circle mx-auto d-flex align-items-center justify-content-center shadow-sm">
+                        <span class="display-6">🏨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-<h1>Sistema de Reservas de Habitaciones</h1>
-
-<p class="lead">
-Bienvenido al sistema de hospedaje.
-</p>
-
-<a href="{% url 'lista_habitaciones' %}" class="btn btn-primary">
-Ver Habitaciones
-</a>
-
+<div class="info-section">
+    <div class="info-card">
+        <h5>Fácil y rápido</h5>
+        <p class="text-muted">Consulta habitaciones disponibles y reserva con solo unos clics.</p>
+    </div>
+    <div class="info-card">
+        <h5>Seguridad total</h5>
+        <p class="text-muted">Tu cuenta y tus reservas están protegidas con acceso autenticado.</p>
+    </div>
+    <div class="info-card">
+        <h5>Soporte local</h5>
+        <p class="text-muted">Atención rápida en todo momento para resolver tus dudas.</p>
+    </div>
 </div>
 
 {% endblock %}

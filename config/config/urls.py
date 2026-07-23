@@ -1,26 +1,34 @@
 from django.contrib import admin
 from django.urls import path, include
+from hospedaje import views as hospedaje_views
 from django.contrib.auth import views as auth_views
 
-urlpatterns = [
-    path("admin/", admin.site.urls),
 
-    # Login
+urlpatterns = [
+
     path(
-        "login/",
-        auth_views.LoginView.as_view(
-            template_name="hospedaje/registration/login.html"
-        ),
-        name="login",
+        "admin/",
+        admin.site.urls
     ),
 
-    # Logout
+
+    path(
+        "login/",
+        hospedaje_views.CustomLoginView.as_view(),
+        name="login"
+    ),
+
+
     path(
         "logout/",
         auth_views.LogoutView.as_view(),
-        name="logout",
+        name="logout"
     ),
 
-    # Aplicación hospedaje
-    path("", include("hospedaje.urls")),
+
+    path(
+        "",
+        include("hospedaje.urls")
+    ),
+
 ]

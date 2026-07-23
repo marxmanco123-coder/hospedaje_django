@@ -3,7 +3,9 @@ from . import views
 
 urlpatterns = [
 
-    path("", views.inicio, name="inicio"),
+    path("", views.root_redirect, name="root_redirect"),
+
+    path("inicio/", views.inicio, name="inicio"),
 
     path(
         "habitaciones/",

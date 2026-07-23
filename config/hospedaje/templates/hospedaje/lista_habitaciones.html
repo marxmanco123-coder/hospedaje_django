@@ -2,61 +2,46 @@
 
 {% block content %}
 
-<h2>Habitaciones Disponibles</h2>
-
-<form method="get">
-
-<input
-type="text"
-name="buscar"
-class="form-control"
-placeholder="Buscar tipo de habitación">
-
-<br>
-
-<button class="btn btn-primary">
-Buscar
-</button>
-
-</form>
-
-<hr>
+<div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-3 mb-4">
+    <div>
+        <h2 class="mb-1">Habitaciones disponibles</h2>
+        <p class="text-muted">Encuentra la habitación que mejor se adapte a tu estancia.</p>
+    </div>
+    <form method="get" class="d-flex gap-2 flex-column flex-sm-row w-100 w-md-auto">
+        <input type="text" name="buscar" class="form-control" placeholder="Buscar tipo de habitación" value="{{ request.GET.buscar|default:'' }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+</div>
 
 {% for h in habitaciones %}
-
-<div class="card mb-3">
-
-<div class="card-body">
-
-<h4>Habitación {{ h.numero }}</h4>
-
-<p>Tipo: {{ h.tipo }}</p>
-
-<p>Precio: S/. {{ h.precio }}</p>
-
-<p>{{ h.descripcion }}</p>
-
-{% if h.disponible %}
-
-<a href="{% url 'reservar_habitacion' h.id %}"
-class="btn btn-success">
-
-Reservar
-
-</a>
-
-{% else %}
-
-<span class="badge bg-danger">
-No disponible
-</span>
-
-{% endif %}
-
-</div>
-
-</div>
-
+    <div class="col-12">
+        <div class="card room-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h4 class="mb-2">Habitación {{ h.numero }}</h4>
+                        <p class="mb-1"><strong>Tipo:</strong> {{ h.tipo }}</p>
+                        <p class="mb-0 text-primary"><strong>Precio:</strong> S/. {{ h.precio }}</p>
+                    </div>
+                    <div class="text-md-end">
+                        {% if h.disponible %}
+                        <span class="badge rounded-pill bg-success py-2 px-3">Disponible</span>
+                        {% else %}
+                        <span class="badge rounded-pill bg-danger py-2 px-3">No disponible</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="text-muted mb-4">{{ h.descripcion }}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    {% if h.disponible %}
+                    <a href="{% url 'reservar_habitacion' h.id %}" class="btn btn-outline-primary">Reservar</a>
+                    {% else %}
+                    <button class="btn btn-outline-secondary" disabled>No disponible</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
 {% endfor %}
 
 {% endblock %}
